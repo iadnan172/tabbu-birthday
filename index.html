@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Tabbu! 🎂💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --fg: #e8eaff;
+      --muted: #aab0d6;
+      --primary: #8b5cf6; /* purple */
+      --secondary: #ec4899; /* pink */
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.08);
+      --ring: rgba(139,92,246,0.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--fg);
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(236,72,153,.25), transparent 40%),
+                  radial-gradient(1000px 700px at 110% 10%, rgba(139,92,246,.25), transparent 40%),
+                  linear-gradient(180deg, #0b0f1a 0%, #0a0d18 100%);
+      overflow-x:hidden;
+    }
+
+    /* ====== NAVBAR ====== */
+    .nav{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,13,24,.85), rgba(10,13,24,.35));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav .inner{
+      max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between;
+      padding:14px 22px;
+    }
+    .brand{display:flex; gap:10px; align-items:center}
+    .brand .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: conic-gradient(from 180deg, var(--primary), var(--secondary), #22d3ee, var(--primary));
+      box-shadow: inset 0 0 18px rgba(255,255,255,.24), 0 0 18px rgba(139,92,246,.35);
+    }
+    .brand h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.3px}
+    .nav a{
+      color:var(--muted); text-decoration:none; font-weight:500; padding:8px 12px; border-radius:12px;
+    }
+    .nav a:hover{color:var(--fg); background:var(--card)}
+    .links{display:flex; gap:4px; flex-wrap:wrap}
+
+    /* ====== HERO ====== */
+    .hero{
+      position:relative; isolation:isolate;
+      max-width:1100px; margin: 40px auto 0; padding: 40px 22px 16px;
+    }
+    .hero-card{
+      position:relative; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap: 24px; padding: 32px;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+
+    .title{
+      font-family: Sacramento, cursive; font-size: clamp(40px, 7.5vw, 84px); line-height:1.1;
+      margin:8px 0 6px; color:#fff; text-shadow: 0 6px 24px rgba(139,92,246,.35);
+    }
+    .subtitle{margin:0; color:var(--muted); font-weight:500}
+
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .chip{padding:8px 12px; background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:14px; font-size:14px}
+
+    .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .btn{
+      appearance:none; border:none; cursor:pointer; font-weight:700;
+      padding:12px 16px; border-radius:14px; transition:.25s transform, .25s box-shadow, .25s background;
+    }
+    .btn-primary{background:linear-gradient(90deg, var(--primary), var(--secondary)); color:white; box-shadow:0 8px 20px rgba(236,72,153,.25)}
+    .btn-primary:hover{transform:translateY(-1px); box-shadow:0 14px 28px rgba(236,72,153,.35)}
+    .btn-ghost{background:var(--card); color:var(--fg)}
+
+    .countdown{
+      display:grid; grid-auto-flow:column; gap:12px; align-items:center; justify-content:start; margin-top:18px;
+    }
+    .tile{background:var(--glass); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:12px 16px; text-align:center}
+    .tile .num{font-size:28px; font-weight:800}
+    .tile .lbl{font-size:12px; color:var(--muted)}
+
+    .photo-card{
+      position:relative; border-radius:20px; overflow:hidden; min-height:280px; background:#05070f;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .photo-card::before{
+      content:""; position:absolute; inset:-20%; filter:blur(40px); opacity:.4;
+      background: radial-gradient(400px 240px at 80% 20%, rgba(236,72,153,.5), transparent 40%),
+                  radial-gradient(360px 220px at 10% 80%, rgba(139,92,246,.5), transparent 40%);
+      z-index:0;
+    }
+    .photo-card .overlay{position:absolute; inset:0; padding:16px; display:flex; align-items:flex-end; z-index:1}
+    .photo-card .overlay span{background:rgba(0,0,0,.35); padding:8px 12px; border-radius:12px; font-weight:600}
+
+    .heart-float{position:absolute; inset:0; pointer-events:none}
+
+    /* ====== SECTION WRAPPER ====== */
+    section{max-width:1100px; margin:40px auto; padding:0 22px}
+    .sec-head{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .sec-head h2{margin:0; font-size: clamp(22px, 3.5vw, 34px)}
+    .sec-head p{margin:6px 0 0; color:var(--muted)}
+
+    .grid{display:grid; gap:16px}
+    .g-3{grid-template-columns: repeat(3, 1fr)}
+    .g-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width: 900px){ .g-3{grid-template-columns:1fr} .g-2{grid-template-columns:1fr} }
+
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+    .card h3{margin-top:0}
+    .ghost{opacity:.7}
+
+    .quote{font-size:18px; line-height:1.6}
+
+    /* Carousel */
+    .carousel{position:relative; overflow:hidden; border-radius:18px;}
+    .carousel-track{display:flex; transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .carousel .item{min-width:100%; padding:22px}
+    .carousel .controls{position:absolute; inset:auto 0 10px; display:flex; justify-content:center; gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%; background:rgba(255,255,255,.35); border:none}
+    .dot.active{background:white}
+
+    /* Footer */
+    footer{padding:50px 22px; text-align:center; color:var(--muted)}
+
+    /* Hidden file inputs */
+    .upload{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .upload label{padding:10px 12px; border:1px dashed rgba(255,255,255,.2); border-radius:12px; cursor:pointer}
+    .upload input{display:none}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="inner">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Tabbu's Birthday</h1>
+      </div>
+      <div class="links">
+        <a href="#hero">Home</a>
+        <a href="#gallery">Photos & Videos</a>
+        <a href="#chats">Old Chats</a>
+        <a href="#audio">Audio</a>
+        <a href="#shayari">Shayari</a>
+        <a href="#letters">Love Letters</a>
+        <a href="#memories">Old Memories</a>
+        <a href="#quotes">Loving Quotes</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <p class="subtitle">16 June • Always & Forever</p>
+          <h1 class="title">Happy Birthday, <span style="white-space:nowrap">Tayyaba (Tabbu)</span> 💖</h1>
+          <p>Har saal ka yeh din mere liye sabse khaas hota hai. Aaj, kal, aur hamesha — you & me, same team. 🎀</p>
+
+          <div class="badges">
+            <span class="chip">#Soulmate</span>
+            <span class="chip">#MyForever</span>
+            <span class="chip">#JuneBaby</span>
+            <span class="chip">#MadeWithLove</span>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="celebrateBtn">🎉 Celebrate</button>
+            <a class="btn btn-ghost" href="#letters">Read my Letter ✉️</a>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <div class="tile"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+            <div class="tile"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+            <div class="tile"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+            <div class="tile"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+          </div>
+        </div>
+        <div class="photo-card">
+          <canvas id="hearts" class="heart-float" aria-hidden="true"></canvas>
+          <div class="overlay">
+            <span>“Bas tum ho, toh sab hai.”</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PHOTOS & VIDEOS -->
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <h2>Photos & Videos</h2>
+        <p>Yahan tumhari photos/videos add karo. Neeche buttons se upload karo. (Local hi rahega.)</p>
+      </div>
+    </div>
+
+    <div class="grid g-3" id="galleryGrid">
+      <div class="card ghost">Add photos/videos to fill this gallery ✨</div>
+    </div>
+
+    <div class="upload">
+      <label>📷 Add Photos <input type="file" accept="image/*" multiple id="photoInput"></label>
+      <label>🎬 Add Videos <input type="file" accept="video/*" multiple id="videoInput"></label>
+    </div>
+  </section>
+
+  <!-- OLD CHATS -->
+  <section id="chats">
+    <div class="sec-head">
+      <div>
+        <h2>Old Chats</h2>
+        <p>Sabse pyaare chats ke screenshots yahan rakho 💬</p>
+      </div>
+    </div>
+    <div class="grid g-2" id="chatGrid">
+      <div class="card ghost">Upload chat screenshots below 👇</div>
+    </div>
+    <div class="upload">
+      <label>🖼️ Add Chat Shots <input type="file" accept="image/*" multiple id="chatInput"></label>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section id="audio">
+    <div class="sec-head">
+      <div>
+        <h2>Audio Corner</h2>
+        <p>Voice notes ya favorite gaane yahan add karo 🎧</p>
+      </div>
+    </div>
+    <div class="grid g-2" id="audioList">
+      <div class="card ghost">Upload audio files below 👇</div>
+    </div>
+    <div class="upload">
+      <label>🎵 Add Audio <input type="file" accept="audio/*" multiple id="audioInput"></label>
+    </div>
+  </section>
+
+  <!-- SHAYARI -->
+  <section id="shayari">
+    <div class="sec-head">
+      <div>
+        <h2>Shayari</h2>
+        <p>Kuch alfaaz jo sirf tumhare liye ✍️</p>
+      </div>
+    </div>
+
+    <div class="carousel card" id="shayariCarousel">
+      <div class="carousel-track" id="shayariTrack">
+        <div class="item">
+          <h3 style="margin:0 0 10px">Shayari 1</h3>
+          <p class="quote">“Teri muskurahat meri barkat hai, teri khushi meri ibadat. Tum ho toh har din Eid, har shaam Diwali.”</p>
+        </div>
+        <div class="item">
+          <h3 style="margin:0 0 10px">Shayari 2</h3>
+          <p class="quote">“Dil ke shehar mein tumhara hi address likha hai, aur har raaste par tumhari yaadon ke phool khile hain.”</p>
+        </div>
+        <div class="item">
+          <h3 style="margin:0 0 10px">Shayari 3</h3>
+          <p class="quote">“Tumse mulaqat ne meri zindagi ko sher bana diya, har misra mein bas tum, har qata mein bas hum.”</p>
+        </div>
+      </div>
+      <div class="controls" id="shayariDots"></div>
+    </div>
+  </section>
+
+  <!-- LOVE LETTERS -->
+  <section id="letters">
+    <div class="sec-head">
+      <div>
+        <h2>Love Letters</h2>
+        <p>Ek chhoti si chitthi tumhare naam 💌</p>
+      </div>
+      <button class="btn btn-primary" id="newLetter">➕ New Letter</button>
+    </div>
+
+    <div class="grid g-2" id="letterGrid">
+      <article class="card">
+        <h3>My Birthday Letter</h3>
+        <p>
+          Meri pyari Tabbu, tum meri zindagi ka sabse khoobsurat hissa ho. 16 June ko tum paida hui thi, aur us din Rab ne meri duniya ko rang de diye the. Khush raho, muskurao, aur hamesha yaad rakhna — I’m always yours.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OLD MEMORIES -->
+  <section id="memories">
+    <div class="sec-head">
+      <div>
+        <h2>Old Memories</h2>
+        <p>Time-line jisme humari kahani likhi hai 🗓️</p>
+      </div>
+    </div>
+    <div class="card">
+      <ul id="timeline" style="list-style:none; padding:0; margin:0; display:grid; gap:14px">
+        <li class="card" style="background:transparent">
+          <strong>First Hello</strong>
+          <div class="ghost">Wo pehla message, jahan se sab shuru hua…</div>
+        </li>
+        <li class="card" style="background:transparent">
+          <strong>First Meet</strong>
+          <div class="ghost">Jab tum saamne thi aur waqt ruk gaya tha…</div>
+        </li>
+        <li class="card" style="background:transparent">
+          <strong>Endless Laughter</strong>
+          <div class="ghost">Vo late night calls, vo choti choti baatein…</div>
+        </li>
+      </ul>
+      <div class="upload" style="margin-top:14px">
+        <label>➕ Add Memory (image/text) <input type="file" accept="image/*,.txt" multiple id="memoryInput"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVING QUOTES -->
+  <section id="quotes">
+    <div class="sec-head">
+      <div>
+        <h2>Loving Quotes</h2>
+        <p>Daily dose of pyaar 💗</p>
+      </div>
+    </div>
+    <div class="card" id="quoteBox">
+      <blockquote class="quote" id="quoteText">“You are my today and all of my tomorrows.”</blockquote>
+      <div class="cta-row">
+        <button class="btn btn-ghost" id="newQuote">New Quote</button>
+        <button class="btn btn-primary" id="copyQuote">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ by Adnan for Tabbu • Forever 16 June
+  </footer>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti" style="position:fixed; inset:0; pointer-events:none"></canvas>
+
+  <script>
+    // ===== Helper: get next June 16 in user's timezone =====
+    function nextJune16(){
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 5, 16, 0, 0, 0); // June is month 5
+      if (now > target) target = new Date(now.getFullYear()+1, 5, 16, 0, 0, 0);
+      return target;
+    }
+
+    // ===== Countdown =====
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+    const endDate = nextJune16();
+    function tick(){
+      const now = new Date();
+      const diff = endDate - now;
+      if (diff <= 0) {
+        dEl.textContent = '0'; hEl.textContent='0'; mEl.textContent='0'; sEl.textContent='0';
+        return;
+      }
+      const sec = Math.floor(diff/1000);
+      const days = Math.floor(sec/86400);
+      const hours = Math.floor((sec%86400)/3600);
+      const mins = Math.floor((sec%3600)/60);
+      const secs = sec%60;
+      dEl.textContent = days; hEl.textContent=hours; mEl.textContent=mins; sEl.textContent=secs;
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ===== Hearts animation (hero) =====
+    const hearts = document.getElementById('hearts');
+    const hctx = hearts.getContext('2d');
+    let heartParts = [];
+    function resizeHearts(){ hearts.width = hearts.clientWidth; hearts.height = hearts.clientHeight; }
+    window.addEventListener('resize', resizeHearts); resizeHearts();
+    function addHeart(){
+      const x = Math.random()*hearts.width;
+      heartParts.push({x, y: hearts.height+10, size: 6+Math.random()*10, vy: 1+Math.random()*2, alpha: .6+.4*Math.random()});
+    }
+    function drawHeart(x,y,s){
+      hctx.beginPath();
+      const r=s/2;
+      hctx.moveTo(x, y);
+      hctx.bezierCurveTo(x-r*2, y-r*2, x-r*2, y+r, x, y+r*1.6);
+      hctx.bezierCurveTo(x+r*2, y+r, x+r*2, y-r*2, x, y);
+      hctx.fill();
+    }
+    function stepHearts(){
+      hctx.clearRect(0,0,hearts.width, hearts.height);
+      hctx.fillStyle = 'rgba(255, 255, 255, .8)';
+      heartParts.forEach(p=>{ p.y -= p.vy; hctx.globalAlpha = p.alpha; drawHeart(p.x, p.y, p.size); });
+      heartParts = heartParts.filter(p=>p.y>-20);
+      if (Math.random()<.6) addHeart();
+      requestAnimationFrame(stepHearts);
+    }
+    stepHearts();
+
+    // ===== Simple Confetti =====
+    const confetti = document.getElementById('confetti');
+    const cctx = confetti.getContext('2d');
+    function resizeC(){ confetti.width = innerWidth; confetti.height = innerHeight; } resizeC(); addEventListener('resize', resizeC);
+    function burstConfetti(){
+      const pieces = Array.from({length: 180}).map(()=>({
+        x: innerWidth/2, y: innerHeight/2, r: 4+Math.random()*6,
+        vx: (Math.random()-0.5)*10, vy: (Math.random()-0.8)*12,
+        rot: Math.random()*Math.PI, vr: (Math.random()-0.5)*0.3,
+        life: 80+Math.random()*60,
+        color: `hsl(${Math.random()*360},90%,60%)`
+      }));
+      let frame=0;
+      const anim = ()=>{
+        cctx.clearRect(0,0,confetti.width, confetti.height);
+        for(const p of pieces){
+          p.vy += 0.18; // gravity
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 1;
+          cctx.save(); cctx.translate(p.x,p.y); cctx.rotate(p.rot);
+          cctx.fillStyle=p.color; cctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);
+          cctx.restore();
+        }
+        frame++;
+        if (frame < 220) requestAnimationFrame(anim); else cctx.clearRect(0,0,confetti.width, confetti.height);
+      };
+      anim();
+    }
+    document.getElementById('celebrateBtn').addEventListener('click', burstConfetti);
+
+    // ===== Gallery / Chats / Audio local preview =====
+    function addPreview(files, grid, render){
+      const ghost = grid.querySelector('.ghost'); if (ghost) ghost.remove();
+      [...files].forEach(f=>{
+        const wrap = document.createElement('div'); wrap.className='card';
+        render(f, wrap); grid.prepend(wrap);
+      });
+    }
+    // Photos
+    photoInput.onchange = e => addPreview(e.target.files, galleryGrid, (f,wrap)=>{
+      const img = document.createElement('img'); img.style.width='100%'; img.style.borderRadius='12px'; img.alt=f.name;
+      img.src = URL.createObjectURL(f); wrap.appendChild(img);
+    });
+    // Videos
+    videoInput.onchange = e => addPreview(e.target.files, galleryGrid, (f,wrap)=>{
+      const v = document.createElement('video'); v.controls=true; v.style.width='100%'; v.style.borderRadius='12px';
+      v.src = URL.createObjectURL(f); wrap.appendChild(v);
+    });
+    // Chats
+    chatInput.onchange = e => addPreview(e.target.files, chatGrid, (f,wrap)=>{
+      const img = document.createElement('img'); img.style.width='100%'; img.style.borderRadius='12px'; img.alt=f.name;
+      img.src = URL.createObjectURL(f); wrap.appendChild(img);
+    });
+    // Audio
+    audioInput.onchange = e => addPreview(e.target.files, audioList, (f,wrap)=>{
+      const a = document.createElement('audio'); a.controls=true; a.src = URL.createObjectURL(f); a.style.width='100%';
+      const name = document.createElement('div'); name.textContent = f.name; name.className='ghost'; name.style.marginTop='6px';
+      wrap.appendChild(a); wrap.appendChild(name);
+    });
+
+    // ===== Memories: allow adding txt/images to timeline =====
+    memoryInput.onchange = e => {
+      const list = document.getElementById('timeline');
+      [...e.target.files].forEach(async f=>{
+        const li = document.createElement('li'); li.className='card'; li.style.background='transparent';
+        const strong = document.createElement('strong'); strong.textContent = f.name.replace(/\.[^.]+$/, '');
+        const desc = document.createElement('div'); desc.className='ghost';
+        if (f.type.startsWith('image/')){
+          const img = document.createElement('img'); img.style.maxWidth='100%'; img.style.borderRadius='12px'; img.src = URL.createObjectURL(f);
+          li.appendChild(strong); li.appendChild(img);
+        } else {
+          desc.textContent = 'Adding...'; li.appendChild(strong); li.appendChild(desc);
+          const text = await f.text(); desc.textContent = text.slice(0, 300) + (text.length>300 ? '…' : '');
+        }
+        list.appendChild(li);
+      })
+    }
+
+    // ===== Shayari carousel =====
+    const track = document.getElementById('shayariTrack');
+    const dots = document.getElementById('shayariDots');
+    let idx = 0; const total = track.children.length;
+    for(let i=0;i<total;i++){ const d=document.createElement('button'); d.className='dot'+(i===0?' active':''); d.onclick=()=>go(i); dots.appendChild(d); }
+    function go(i){ idx=i; track.style.transform = `translateX(-${i*100}%)`; [...dots.children].forEach((d,j)=>d.classList.toggle('active', j===i)); }
+    setInterval(()=>go((idx+1)%total), 4000);
+
+    // ===== Quotes =====
+    const quotes = [
+      '“You are my favorite notification.”',
+      '“Har dua mein tum, har khwab mein tum.”',
+      '“I choose you. And I’ll choose you, over and over.”',
+      '“Tumhari hansi meri rooh ki roshni hai.”',
+      '“With you, I am home.”'
+    ];
+    newQuote.onclick = ()=>{ quoteText.textContent = quotes[Math.floor(Math.random()*quotes.length)]; };
+    copyQuote.onclick = async ()=>{
+      await navigator.clipboard.writeText(quoteText.textContent.replace(/^“|”$/g,''));
+      copyQuote.textContent = 'Copied!'; setTimeout(()=>copyQuote.textContent='Copy', 1200);
+    };
+
+    // ===== Add new letter (modal prompt) =====
+    newLetter.onclick = ()=>{
+      const title = prompt('Letter Title:');
+      if(!title) return;
+      const body = prompt('Write your letter (you can edit later in code):');
+      const art = document.createElement('article'); art.className='card';
+      art.innerHTML = `<h3>${title}</h3><p>${(body||'').replace(/\n/g,'<br>')}</p>`;
+      letterGrid.prepend(art);
+    };
+  </script>
+</body>
+</html>
